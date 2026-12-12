@@ -86,7 +86,7 @@ public class SCCSystemRegistrationManager {
         this.sccClient = sccClientIn;
         this.sccProxyFactory = sccProxyFactoryIn;
         this.sccSystemRegistration = sccSystemRegistrationIn;
-        this.batchSize = RhnConfigurationFactory.getSingleton().getInteger(RhnConfiguration.KEYS.SCC_REG_BATCH_SIZE);
+        this.batchSize = RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.SCC_REG_BATCH_SIZE);
     }
 
     /**

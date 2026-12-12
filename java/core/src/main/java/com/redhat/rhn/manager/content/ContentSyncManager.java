@@ -1453,7 +1453,7 @@ public class ContentSyncManager {
 
         // check if a mirror url is specified
         if (StringUtils.isBlank(mirrorUrl)) {
-            mirrorUrl = RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.SCC_MIRROR_URL);
+            mirrorUrl = RhnConfigurationFactory.getString(RhnConfiguration.KEYS.SCC_MIRROR_URL);
             if (StringUtils.isBlank(mirrorUrl)) {
                 return defaultUrl;
             }

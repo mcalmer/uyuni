@@ -545,8 +545,7 @@ import java.util.stream.Stream;
      */
     @SuppressWarnings("unchecked")
     public static List<SCCRegCacheItem> findSystemsToForwardRegistration() {
-        int regErrorExpireTime = RhnConfigurationFactory.getSingleton()
-                .getInteger(RhnConfiguration.KEYS.SCC_REG_ERROR_EXPIRE_TIME);
+        int regErrorExpireTime = RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.SCC_REG_ERROR_EXPIRE_TIME);
         Calendar retryTime = Calendar.getInstance();
         retryTime.add(Calendar.HOUR, -1 * regErrorExpireTime);
 
@@ -569,8 +568,7 @@ import java.util.stream.Stream;
      * @return list of {@link SCCRegCacheItem}
      */
     public static List<SCCRegCacheItem> listDeregisterItems() {
-        int regErrorExpireTime = RhnConfigurationFactory.getSingleton()
-                .getInteger(RhnConfiguration.KEYS.SCC_REG_ERROR_EXPIRE_TIME);
+        int regErrorExpireTime = RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.SCC_REG_ERROR_EXPIRE_TIME);
         Calendar retryTime = Calendar.getInstance();
         retryTime.add(Calendar.HOUR, -1 * regErrorExpireTime);
 
@@ -659,8 +657,7 @@ import java.util.stream.Stream;
      * @return a list of Virtualization Hosts which need to be sent to SCC
      */
     public static List<SCCVirtualizationHostJson> listVirtualizationHosts() {
-        int regErrorExpireTime = RhnConfigurationFactory.getSingleton()
-                .getInteger(RhnConfiguration.KEYS.SCC_REG_ERROR_EXPIRE_TIME);
+        int regErrorExpireTime = RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.SCC_REG_ERROR_EXPIRE_TIME);
         Calendar retryTime = Calendar.getInstance();
         retryTime.add(Calendar.HOUR, -1 * regErrorExpireTime);
 

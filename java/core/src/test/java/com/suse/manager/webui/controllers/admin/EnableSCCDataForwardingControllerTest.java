@@ -41,7 +41,7 @@ public class EnableSCCDataForwardingControllerTest extends BaseControllerTestCas
 
         assertThrows(PermissionException.class, () ->
                 EnableSCCDataForwardingController.enable(getRequestWithCsrf(URL), response, user));
-        assertFalse(factory.getBoolean(RhnConfiguration.KEYS.SCC_FORWARD_REGISTRATION));
+        assertFalse(RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.SCC_FORWARD_REGISTRATION));
     }
 
     @Test
@@ -52,6 +52,6 @@ public class EnableSCCDataForwardingControllerTest extends BaseControllerTestCas
 
         EnableSCCDataForwardingController.enable(getRequestWithCsrf(URL), response, satAdmin);
 
-        assertTrue(factory.getBoolean(RhnConfiguration.KEYS.SCC_FORWARD_REGISTRATION));
+        assertTrue(RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.SCC_FORWARD_REGISTRATION));
     }
 }

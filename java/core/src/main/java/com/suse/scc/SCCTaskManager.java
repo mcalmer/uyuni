@@ -131,7 +131,7 @@ public class SCCTaskManager {
     }
 
     protected String getUrlStandardCase() {
-        return RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.SCC_URL);
+        return RhnConfigurationFactory.getString(RhnConfiguration.KEYS.SCC_URL);
     }
 
     protected String getUrlPeripheralCase(IssHub hub) {

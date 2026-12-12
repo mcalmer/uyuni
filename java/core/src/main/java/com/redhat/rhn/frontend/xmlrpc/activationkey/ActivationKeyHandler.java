@@ -280,8 +280,8 @@ public class ActivationKeyHandler extends BaseHandler {
         try {
             Token token = new DownloadTokenBuilder(minion.getOrg().getId())
                 .usingServerSecret()
-                .expiringAfterMinutes(RhnConfigurationFactory.getSingleton()
-                        .getInteger(RhnConfiguration.KEYS.TEMP_CHANNEL_TOKEN_LIFETIME))
+                .expiringAfterMinutes(RhnConfigurationFactory.getInteger(
+                        RhnConfiguration.KEYS.TEMP_CHANNEL_TOKEN_LIFETIME))
                 .allowingOnlyChannels(key.getChannels().stream().map(Channel::getLabel).collect(Collectors.toSet()))
                 .build();
 

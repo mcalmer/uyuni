@@ -71,9 +71,7 @@ public class TokenCleanup extends RhnJavaJob {
                 }
             }).map(MinionServer::getMinionId).toList();
 
-            boolean autoDeploy = RhnConfigurationFactory.getSingleton()
-                    .getBoolean(RhnConfiguration.KEYS.CHANNEL_TOKEN_REFRESH_AUTO_DEPLOY);
-            if (autoDeploy) {
+            if (RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.CHANNEL_TOKEN_REFRESH_AUTO_DEPLOY)) {
                 SALT_API.deployChannels(changedMinionIds);
             }
             else {

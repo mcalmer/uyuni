@@ -594,8 +594,8 @@ public class DownloadController {
         else {
             try {
                 Token parsedToken = new TokenParser().usingServerSecret().parse(token);
-                long tempTokenLifetime = RhnConfigurationFactory.getSingleton()
-                        .getLong(RhnConfiguration.KEYS.TEMP_CHANNEL_TOKEN_LIFETIME);
+                long tempTokenLifetime = RhnConfigurationFactory.getLong(
+                        RhnConfiguration.KEYS.TEMP_CHANNEL_TOKEN_LIFETIME);
                 boolean isValid = Optional.ofNullable(parsedToken.getExpirationTime())
                         .map(exp -> {
                             long timeDeltaSeconds = Duration.ofMinutes(tempTokenLifetime)

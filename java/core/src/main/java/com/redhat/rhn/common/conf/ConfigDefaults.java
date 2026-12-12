@@ -1091,7 +1091,7 @@ public class ConfigDefaults {
      * @return the proxy hostname:port string
      */
     private String getProxyString() {
-        String result = RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.HTTP_PROXY);
+        String result = RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY);
         if (StringUtils.isEmpty(result)) {
             return null;
         }
@@ -1107,7 +1107,7 @@ public class ConfigDefaults {
      * @return the proxy username
      */
     public String getProxyUsername() {
-        return RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME);
+        return RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME);
     }
 
     /**
@@ -1115,7 +1115,7 @@ public class ConfigDefaults {
      * @return the proxy password
      */
     public String getProxyPassword() {
-        return RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.HTTP_PROXY_PASSWORD);
+        return RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY_PASSWORD);
     }
 
     /**
@@ -1123,7 +1123,7 @@ public class ConfigDefaults {
      * @return the no proxy list
      */
     public String getNoProxy() {
-        return RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.NO_PROXY);
+        return RhnConfigurationFactory.getString(RhnConfiguration.KEYS.NO_PROXY);
     }
 
     /**
@@ -1322,7 +1322,7 @@ public class ConfigDefaults {
      * @return true if registrations should be forwarded to SCC, otherwise false
      */
     public boolean isForwardRegistrationEnabled() {
-        return RhnConfigurationFactory.getSingleton().getBoolean(RhnConfiguration.KEYS.SCC_FORWARD_REGISTRATION);
+        return RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.SCC_FORWARD_REGISTRATION);
     }
 
     /**

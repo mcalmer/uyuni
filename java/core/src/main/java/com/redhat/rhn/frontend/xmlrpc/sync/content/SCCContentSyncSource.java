@@ -60,7 +60,7 @@ public class SCCContentSyncSource implements ContentSyncSource {
     @Override
     public SCCWebClient getClient(String uuid, Path loggingDir, boolean skipOwner) throws ContentSyncSourceException {
         try {
-            URI url = new URI(RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.SCC_URL));
+            URI url = new URI(RhnConfigurationFactory.getString(RhnConfiguration.KEYS.SCC_URL));
 
             String username = credentials.getUsername();
             String password = credentials.getPassword();

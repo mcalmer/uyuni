@@ -102,7 +102,7 @@ abstract class AbstractTokenBuilder<B extends AbstractTokenBuilder<B>> extends S
         // Compute directly the expiration and not before, instead of relying on the methods provided by jose4j
         // Those methods use now() instead of  the issuing date, causing flakiness in the tests
         long expirationMinutes = expirationTimeMinutesInTheFuture != null ? expirationTimeMinutesInTheFuture :
-                RhnConfigurationFactory.getSingleton().getLong(RhnConfiguration.KEYS.TOKEN_LIFETIME);
+                RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.TOKEN_LIFETIME);
         Instant expiration = issuedAt.plus(expirationMinutes, ChronoUnit.MINUTES);
         Instant notBefore = issuedAt.minus(notBeforeMinutesInThePast, ChronoUnit.MINUTES);
 

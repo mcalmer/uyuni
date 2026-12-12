@@ -233,8 +233,8 @@ public class ImageBuildAction extends Action {
         try {
             token = new DownloadTokenBuilder(minion.getOrg().getId())
                     .usingServerSecret()
-                    .expiringAfterMinutes(RhnConfigurationFactory.getSingleton()
-                            .getInteger(RhnConfiguration.KEYS.TEMP_CHANNEL_TOKEN_LIFETIME))
+                    .expiringAfterMinutes(RhnConfigurationFactory.getInteger(
+                            RhnConfiguration.KEYS.TEMP_CHANNEL_TOKEN_LIFETIME))
                     .allowingOnlyChannels(Set.of(channelLabel))
                     .build()
                     .getSerializedForm();

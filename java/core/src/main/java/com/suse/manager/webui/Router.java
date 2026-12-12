@@ -160,7 +160,7 @@ public class Router implements SparkApplication {
                 new ProxyConfigurationController(systemManager);
 
         try {
-            URI url = new URI(RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.SCC_URL));
+            URI url = new URI(RhnConfigurationFactory.getString(RhnConfiguration.KEYS.SCC_URL));
             SCCEndpoints sccEndpoints = new SCCEndpoints(ContentSyncManager.getUUID(), url);
             sccEndpoints.initRoutes(jade);
         }

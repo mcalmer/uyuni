@@ -42,8 +42,7 @@ public class SCCSystemRegistrationCreateUpdateSystems implements SCCSystemRegist
 
     @Override
     public void handle(SCCSystemRegistrationContext context) {
-        final int batchSize = RhnConfigurationFactory.getSingleton()
-                .getInteger(RhnConfiguration.KEYS.SCC_REG_BATCH_SIZE);
+        final int batchSize = RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.SCC_REG_BATCH_SIZE);
         final List<SCCRegisterSystemItem> pendingRegistrationSystems =
                 new ArrayList<>(context.getPendingRegistrationSystemsByLogin().values());
 

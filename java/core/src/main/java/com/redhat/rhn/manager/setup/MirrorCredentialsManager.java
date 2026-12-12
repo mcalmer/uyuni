@@ -241,7 +241,7 @@ public class MirrorCredentialsManager {
         for (MirrorCredentialsDto c : findMirrorCredentials()) {
             CredentialsFactory.lookupSCCCredentialsById(c.getId()).ifPresent(dbCreds -> {
                 if (dbCreds.getId().equals(id)) {
-                    dbCreds.setUrl(RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.SCC_URL));
+                    dbCreds.setUrl(RhnConfigurationFactory.getString(RhnConfiguration.KEYS.SCC_URL));
                     CredentialsFactory.storeCredentials(dbCreds);
                 }
                 else if (dbCreds.getUrl() != null) {
